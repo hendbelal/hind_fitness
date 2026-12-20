@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /account/
+Disallow: /private/
+# أضيفي سطر Sitemap بعد تثبيت النطاق النهائي:
+# Sitemap: https://YOUR-DOMAIN/sitemap.xml
