@@ -1,438 +1,126 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hind.fitness | تدريب نسائي وتغذية ونحت الجسم بمنهج علمي</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
+  <title>Hind.fitness | تدريب نسائي وتغذية</title>
   <style>
-    :root {
-      --bg-dark: #140f12;
-      --bg-card: #1f171c;
-      --bg-card-hover: #291e25;
-      --sunrise-1: #ff7e5f;
-      --sunrise-2: #feb47b;
-      --rose-gold: #e8a598;
-      --text-main: #fdf8f6;
-      --text-muted: #cbbab5;
-      --border-soft: rgba(254, 180, 123, 0.18);
-      --gradient-sunrise: linear-gradient(135deg, #ff7e5f 0%, #feb47b 100%);
-    }
+    :root { --bg: #faf8f6; --card: #ffffff; --text: #222; --accent: #b86b52; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 18px 6%; background: var(--card); box-shadow: 0 2px 10px rgba(0,0,0,.04); position: sticky; top: 0; z-index: 10; }
+    nav a { margin-right: 18px; text-decoration: none; color: var(--text); font-weight: 500; }
+    .hero { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; padding: 50px 6%; gap: 30px; }
+    .hero-text { flex: 1; min-width: 280px; }
+    .hero-text h1 { font-size: 2.2rem; margin: 12px 0; }
+    .hero-text span { color: var(--accent); }
+    .btn { display: inline-block; background: var(--accent); color: #fff; padding: 12px 24px; border-radius: 10px; text-decoration: none; margin-top: 16px; border: none; cursor: pointer; }
+    /* ضبط مقاس وموضع صورة الواجهة لتنزيل الرأس قليلاً */
+    .hero-img { width: 340px; height: 420px; border-radius: 24px; overflow: hidden; box-shadow: 0 15px 35px rgba(0,0,0,.1); }
+    .hero-img img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
+    section { padding: 50px 6%; }
+    h2 { text-align: center; margin-bottom: 30px; font-size: 1.8rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; perspective: 1000px; }
+    .card { background: var(--card); padding: 24px; border-radius: 16px; box-shadow: 0 6px 20px rgba(0,0,0,.05); transition: transform .35s ease, box-shadow .35s ease; transform-style: preserve-3d; }
+    /* حركة ثلاثية الأبعاد عند التمرير والضغط */
+    .card:hover { transform: translateY(-6px) rotateX(6deg) rotateY(-6deg); box-shadow: 0 18px 30px rgba(0,0,0,.12); }
+    .card:active { transform: scale(.96) rotateX(12deg) rotateY(8deg); }
+    .cert-thumb { width: 100%; height: 160px; object-fit: cover; border-radius: 10px; margin-bottom: 12px; }
+    .calc { max-width: 480px; margin: auto; background: var(--card); padding: 28px; border-radius: 18px; box-shadow: 0 8px 25px rgba(0,0,0,.06); }
+    .calc input, .calc select { width: 100%; padding: 10px; margin: 8px 0 16px; border: 1px solid #ddd; border-radius: 8px; }
+    footer { text-align: center; padding: 30px; background: #eee8e2; margin-top: 40px; }
+  </style>
+</head>
+<body>
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+<header>
+  <strong>Hind.fitness</strong>
+  <nav>
+    <a href="#services">الخدمات</a>
+    <a href="#certificates">الشهادات</a>
+    <a href="#calculator">حاسبة السعرات</a>
+  </nav>
+</header>
 
-    html {
-      scroll-behavior: smooth;
-    }
+<div class="hero">
+  <div class="hero-text">
+    <p>تدريب • تغذية • صحة المرأة</p>
+    <h1>قوة جسمك تبدأ من <span>فهم احتياجه</span></h1>
+    <p>برامج علمية لنحت الجسم، بناء القوة، وتحسين القوام بتدرّج يناسب مستواك.</p>
+    <a href="#calculator" class="btn">احسبي احتياجك مجاناً</a>
+  </div>
+  <div class="hero-img">
+    <img src="assets/coach-hind.jpg" alt="Coach Hind" />
+  </div>
+</div>
 
-    body {
-      font-family: 'Cairo', sans-serif;
-      background-color: var(--bg-dark);
-      color: var(--text-main);
-      line-height: 1.7;
-      overflow-x: hidden;
-    }
+<section id="services">
+  <h2>مسارات التدريب</h2>
+  <div class="grid">
+    <div class="card"><h3>نحت الجسم للنساء</h3><p>تمارين مقاومة لتناسق العضلات وبناء القوة.</p></div>
+    <div class="card"><h3>التغذية حسب الهدف</h3><p>خطط مرنة لخسارة الدهون أو بناء العضلات.</p></div>
+    <div class="card"><h3>صحة المرأة</h3><p>تأهيل الجذع وما بعد الولادة وتمارين قاع الحوض.</p></div>
+  </div>
+</section>
 
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
+<section id="certificates">
+  <h2>الشهادات المعتمدة</h2>
+  <div class="grid">
+    <div class="card">
+      <img src="assets/cer-1.jpg" class="cert-thumb" alt="شهادة 1" />
+      <h3>الشهادة المعتمدة 1</h3>
+      <a href="assets/cer-1.jpg" target="_blank" class="btn">عرض الشهادة ↗</a>
+    </div>
+    <div class="card">
+      <img src="assets/cer-2.jpg" class="cert-thumb" alt="شهادة 2" />
+      <h3>الشهادة المعتمدة 2</h3>
+      <a href="assets/cer-2.jpg" target="_blank" class="btn">عرض الشهادة ↗</a>
+    </div>
+    <div class="card">
+      <h3>الشهادة المعتمدة 3 (PDF)</h3>
+      <p>وثيقة اعتماد رسمية بصيغة PDF.</p>
+      <a href="assets/cer-3.pdf" target="_blank" class="btn">فتح الملف ↗</a>
+    </div>
+    <div class="card">
+      <h3>الشهادة المعتمدة 4 (PDF)</h3>
+      <p>وثيقة اعتماد رسمية بصيغة PDF.</p>
+      <a href="assets/cer-4.pdf" target="_blank" class="btn">فتح الملف ↗</a>
+    </div>
+    <div class="card">
+      <h3>الشهادة المعتمدة 5 (PDF)</h3>
+      <p>وثيقة اعتماد رسمية بصيغة PDF.</p>
+      <a href="assets/cer-5.pdf" target="_blank" class="btn">فتح الملف ↗</a>
+    </div>
+  </div>
+</section>
 
-    .container {
-      width: 90%;
-      max-width: 1180px;
-      margin: 0 auto;
-    }
+<section id="calculator">
+  <h2>حاسبة السعرات التقديرية</h2>
+  <div class="calc">
+    <label>الوزن (كغ)</label><input type="number" id="w" placeholder="65" />
+    <label>الطول (سم)</label><input type="number" id="h" placeholder="165" />
+    <label>العمر (سنة)</label><input type="number" id="a" placeholder="28" />
+    <label>النشاط</label>
+    <select id="act">
+      <option value="1.2">قليل الحركة</option>
+      <option value="1.375">نشاط خفيف</option>
+      <option value="1.55">نشاط متوسط</option>
+    </select>
+    <button class="btn" onclick="calcCal()">احسبي الآن</button>
+    <p id="res" style="margin-top:15px;font-weight:bold;"></p>
+  </div>
+</section>
 
-    /* الشريط العلوي */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      background: rgba(20, 15, 18, 0.88);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-soft);
-    }
+<footer>© Hind.fitness — جميع الحقوق محفوظة</footer>
 
-    .nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 16px 0;
-    }
-
-    .logo {
-      font-size: 1.5rem;
-      font-weight: 800;
-      background: var(--gradient-sunrise);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 24px;
-      list-style: none;
-      align-items: center;
-    }
-
-    .nav-links a {
-      font-size: 0.95rem;
-      color: var(--text-muted);
-      transition: color 0.3s;
-    }
-
-    .nav-links a:hover {
-      color: var(--sunrise-2);
-    }
-
-    .btn-primary {
-      display: inline-block;
-      background: var(--gradient-sunrise);
-      color: #1a0f12;
-      font-weight: 700;
-      padding: 12px 26px;
-      border-radius: 50px;
-      border: none;
-      cursor: pointer;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-      box-shadow: 0 8px 25px rgba(255, 126, 95, 0.3);
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 30px rgba(255, 126, 95, 0.45);
-    }
-
-    .btn-outline {
-      display: inline-block;
-      border: 1px solid var(--sunrise-2);
-      color: var(--sunrise-2);
-      font-weight: 600;
-      padding: 11px 24px;
-      border-radius: 50px;
-      transition: all 0.3s ease;
-    }
-
-    .btn-outline:hover {
-      background: rgba(254, 180, 123, 0.12);
-      transform: translateY(-2px);
-    }
-
-    /* قسم الواجهة الرئيسية + مقاس الصورة الاحترافي */
-    .hero {
-      padding: 70px 0 80px;
-      background: radial-gradient(circle at top left, rgba(255, 126, 95, 0.14), transparent 50%);
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 48px;
-      align-items: center;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 6px 16px;
-      border-radius: 50px;
-      background: rgba(255, 126, 95, 0.12);
-      border: 1px solid var(--border-soft);
-      color: var(--sunrise-2);
-      font-size: 0.88rem;
-      font-weight: 600;
-      margin-bottom: 16px;
-    }
-
-    .hero h1 {
-      font-size: clamp(2rem, 4vw, 3.1rem);
-      font-weight: 800;
-      line-height: 1.3;
-      margin-bottom: 18px;
-    }
-
-    .hero h1 span {
-      background: var(--gradient-sunrise);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero p {
-      color: var(--text-muted);
-      font-size: 1.08rem;
-      margin-bottom: 28px;
-      max-width: 560px;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    /* إطار صورة الواجهة بمقاس المهندسين والبورتريه الاحترافي (4:5) */
-    .hero-image-wrapper {
-      position: relative;
-      max-width: 390px;
-      width: 100%;
-      margin: 0 auto;
-    }
-
-    .hero-image-wrapper::before {
-      content: "";
-      position: absolute;
-      inset: -10px;
-      border-radius: 28px;
-      background: var(--gradient-sunrise);
-      opacity: 0.35;
-      filter: blur(18px);
-      z-index: 0;
-    }
-
-    .coach-frame {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      border-radius: 24px;
-      overflow: hidden;
-      border: 2px solid rgba(254, 180, 123, 0.35);
-      background: var(--bg-card);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
-    }
-
-    .coach-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center top;
-      display: block;
-      transition: transform 0.5s ease;
-    }
-
-    .coach-frame:hover img {
-      transform: scale(1.03);
-    }
-
-    /* العناوين العامة للأقسام */
-    section {
-      padding: 75px 0;
-    }
-
-    .section-header {
-      text-align: center;
-      max-width: 680px;
-      margin: 0 auto 48px;
-    }
-
-    .section-header span {
-      color: var(--sunrise-2);
-      font-size: 0.9rem;
-      font-weight: 700;
-      display: block;
-      margin-bottom: 8px;
-    }
-
-    .section-header h2 {
-      font-size: clamp(1.7rem, 3vw, 2.3rem);
-      margin-bottom: 12px;
-    }
-
-    .section-header p {
-      color: var(--text-muted);
-    }
-
-    /* الخدمات */
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 24px;
-    }
-
-    .service-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: 20px;
-      padding: 28px;
-      transition: transform 0.3s ease, border-color 0.3s ease;
-    }
-
-    .service-card:hover {
-      transform: translateY(-6px);
-      border-color: var(--sunrise-1);
-    }
-
-    .service-icon {
-      font-size: 1.6rem;
-      color: var(--sunrise-2);
-      margin-bottom: 14px;
-      display: inline-block;
-    }
-
-    .service-card h3 {
-      font-size: 1.2rem;
-      margin-bottom: 10px;
-    }
-
-    .service-card p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-    }
-
-    /* قسم الشهادات المعتمدة بحركة ثلاثية الأبعاد 3D */
-    .certs-section {
-      background: linear-gradient(180deg, rgba(255,126,95,0.04) 0%, rgba(20,15,18,0) 100%);
-    }
-
-    .certs-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 28px;
-      perspective: 1200px;
-    }
-
-    .cert-card-3d {
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: 22px;
-      padding: 22px;
-      transform-style: preserve-3d;
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
-      cursor: pointer;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
-      user-select: none;
-    }
-
-    .cert-card-3d:hover {
-      border-color: var(--sunrise-2);
-      box-shadow: 0 22px 45px rgba(255, 126, 95, 0.18);
-    }
-
-    /* حركة الانضغاط والانقلاب ثلاثي الأبعاد عند النقر */
-    .cert-card-3d.is-pressed {
-      transform: scale(0.95) rotateX(12deg) rotateY(-12deg) !important;
-      box-shadow: 0 6px 18px rgba(255, 126, 95, 0.35);
-    }
-
-    .cert-preview {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      border-radius: 14px;
-      overflow: hidden;
-      margin-bottom: 18px;
-      background: #140f12;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transform: translateZ(20px);
-    }
-
-    .cert-preview img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .pdf-badge-box {
-      text-align: center;
-      padding: 20px;
-    }
-
-    .pdf-badge-box span {
-      display: inline-block;
-      font-size: 2.5rem;
-      margin-bottom: 8px;
-    }
-
-    .pdf-badge-box small {
-      display: block;
-      color: var(--sunrise-2);
-      font-weight: 700;
-      letter-spacing: 1px;
-    }
-
-    .cert-body {
-      transform: translateZ(30px);
-    }
-
-    .cert-tag {
-      display: inline-block;
-      font-size: 0.78rem;
-      padding: 3px 10px;
-      border-radius: 20px;
-      background: rgba(254, 180, 123, 0.14);
-      color: var(--sunrise-2);
-      margin-bottom: 8px;
-      font-weight: 600;
-    }
-
-    .cert-body h3 {
-      font-size: 1.12rem;
-      margin-bottom: 6px;
-    }
-
-    .cert-body p {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-bottom: 16px;
-    }
-
-    .cert-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      padding: 10px 16px;
-      border-radius: 12px;
-      background: rgba(255, 126, 95, 0.12);
-      border: 1px solid var(--border-soft);
-      color: var(--sunrise-2);
-      font-weight: 700;
-      font-size: 0.92rem;
-      transition: all 0.25s ease;
-      transform: translateZ(35px);
-    }
-
-    .cert-card-3d:hover .cert-btn {
-      background: var(--gradient-sunrise);
-      color: #1a0f12;
-    }
-
-    /* حاسبة السعرات */
-    .calc-box {
-      max-width: 680px;
-      margin: 0 auto;
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: 24px;
-      padding: 32px;
-    }
-
-    .calc-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 16px;
-      margin-bottom: 20px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-    }
-
-    .form-group input,
-    .form-group select {
-      width: 100%;
+<script>
+  function calcCal() {
+    const w = +document.getElementById('w').value, h = +document.getElementById('h').value, a = +document.getElementById('a').value, act = +document.getElementById('act').value;
+    if (!w || !h || !a) return;
+    const cal = Math.round(((10 * w) + (6.25 * h) - (5 * a) - 161) * act);
+    document.getElementById('res').innerText = "احتياجك اليومي التقريبي: " + cal + " سعرة حرارية";
+  }
+</script>
+</body>
+</html>
