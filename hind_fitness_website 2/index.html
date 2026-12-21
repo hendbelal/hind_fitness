@@ -1,480 +1,198 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#172d49">
-<meta name="description" content="Hind.fitness منصة التدريب والتغذية ونحت الجسم وصحة المرأة بمنهج علمي.">
-<title>Hind.fitness | نحت أنثوي بمنهج علمي</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hind.fitness | تدريب نسائي وتغذية</title>
+  <style>
+    :root { --bg: #faf8f6; --card: #ffffff; --text: #222; --accent: #b86b52; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 18px 6%; background: var(--card); box-shadow: 0 2px 10px rgba(0,0,0,.04); position: sticky; top: 0; z-index: 10; }
+    nav a { margin-right: 18px; text-decoration: none; color: var(--text); font-weight: 500; cursor: pointer; }
+    .hero { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; padding: 50px 6%; gap: 30px; }
+    .hero-text { flex: 1; min-width: 280px; }
+    .hero-text h1 { font-size: 2.2rem; margin: 12px 0; }
+    .hero-text span { color: var(--accent); }
+    .btn { display: inline-block; background: var(--accent); color: #fff; padding: 12px 24px; border-radius: 10px; text-decoration: none; margin-top: 16px; border: none; cursor: pointer; font-size: 15px; }
+    .hero-img { width: 340px; height: 420px; border-radius: 24px; overflow: hidden; box-shadow: 0 15px 35px rgba(0,0,0,.1); }
+    .hero-img img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
+    section { padding: 50px 6%; }
+    h2 { text-align: center; margin-bottom: 30px; font-size: 1.8rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+    .card { background: var(--card); padding: 24px; border-radius: 16px; box-shadow: 0 6px 20px rgba(0,0,0,.05); transition: transform .3s ease; }
+    .card:hover { transform: translateY(-5px); }
+    .calc { max-width: 480px; margin: auto; background: var(--card); padding: 28px; border-radius: 18px; box-shadow: 0 8px 25px rgba(0,0,0,.06); }
+    .calc input, .calc select { width: 100%; padding: 10px; margin: 8px 0 16px; border: 1px solid #ddd; border-radius: 8px; }
+    footer { text-align: center; padding: 30px; background: #eee8e2; margin-top: 40px; }
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    /* زر جانبي عائم للشهادات */
+    .side-cert-btn {
+      position: fixed; left: 0; top: 50%; transform: translateY(-50%);
+      background: var(--accent); color: #fff; padding: 14px 12px;
+      border-radius: 0 14px 14px 0; cursor: pointer; z-index: 99;
+      box-shadow: 4px 4px 15px rgba(0,0,0,.15); font-weight: bold;
+      writing-mode: vertical-rl; text-orientation: mixed; letter-spacing: 1px;
+      transition: padding .3s ease;
+    }
+    .side-cert-btn:hover { padding-left: 18px; }
 
-<style>
-:root{
---navy:#172d49;
---blue:#397ca8;
---sky:#dceef6;
---burgundy:#873e50;
---paper:#f7fafc;
---ink:#34434f;
---muted:#718796;
---white:#fff;
---line:#d9e6ec;
---shadow:0 15px 40px rgba(23,45,73,.10);
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-margin:0;background:var(--paper);color:var(--ink);
-font-family:'Alexandria',Tahoma,sans-serif;line-height:1.9
-}
-a{text-decoration:none;color:inherit}
-button{font:inherit;cursor:pointer}
-.container{width:min(1160px,calc(100% - 36px));margin:auto}
-.topline{height:4px;background:linear-gradient(90deg,var(--burgundy),var(--blue),var(--sky))}
-header{
-position:sticky;top:0;z-index:10;
-background:rgba(247,250,252,.95);
-backdrop-filter:blur(15px);
-border-bottom:1px solid var(--line)
-}
-nav{
-height:75px;display:flex;align-items:center;
-justify-content:space-between;gap:20px
-}
-.logo{font-size:25px;font-weight:800;color:var(--navy);direction:ltr}
-.logo span{color:var(--burgundy)}
-.links{display:flex;gap:22px;font-size:13px;color:var(--navy)}
-.links a:hover{color:var(--burgundy)}
-.btn{
-display:inline-flex;justify-content:center;align-items:center;
-border:0;border-radius:30px;padding:12px 24px;
-background:var(--burgundy);color:white;font-weight:700;
-transition:.2s;box-shadow:0 8px 20px rgba(135,62,80,.18)
-}
-.btn:hover{transform:translateY(-3px)}
-.btn.blue{background:var(--navy)}
-.hero{padding:75px 0}
-.hero-grid{
-display:grid;grid-template-columns:1fr 1fr;
-gap:60px;align-items:center
-}
-.photo-wrap{position:relative;max-width:430px}
-.photo{
-height:520px;border-radius:48% 48% 25px 25px;
-overflow:hidden;background:var(--sky);box-shadow:var(--shadow);
-border:1px solid var(--line)
-}
-.photo img{width:100%;height:100%;object-fit:cover}
-.eyebrow{color:var(--blue);font-weight:700;font-size:14px}
-h1,h2,h3{color:var(--navy);line-height:1.5}
-h1{font-size:clamp(34px,5vw,58px);margin:15px 0}
-h1 span{color:var(--burgundy)}
-.hero p{color:#617481;font-size:16px}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
-section{padding:70px 0}
-.soft{background:linear-gradient(130deg,#edf6fa,#f8fbfd)}
-.heading{text-align:center;max-width:700px;margin:0 auto 38px}
-.heading h2{font-size:30px;margin:8px 0}
-.heading p{color:var(--muted)}
-.stroke{width:100px;border-top:2px solid var(--burgundy);border-radius:50%;margin:15px auto}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.card{
-background:white;border:1px solid var(--line);
-border-radius:23px;padding:25px;
-box-shadow:0 8px 25px rgba(23,45,73,.05);
-transition:.25s
-}
-.card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
-.card-icon{
-width:52px;height:52px;border-radius:16px;
-background:var(--sky);display:grid;place-items:center;
-font-size:25px;color:var(--blue);margin-bottom:15px
-}
-.card h3{font-size:18px;margin:5px 0}
-.card p{font-size:13px;color:var(--muted)}
-.card .more{color:var(--burgundy);font-weight:700;font-size:13px}
-.product-card{overflow:hidden;padding:0}
-.product-art{
-height:180px;display:grid;place-items:center;
-background:linear-gradient(135deg,#dceef6,#e9e4eb);
-font-size:48px;color:var(--burgundy)
-}
-.product-info{padding:22px}
-.price{font-size:22px;font-weight:800;color:var(--burgundy);margin:12px 0}
-.tag{
-display:inline-block;background:#f5e9ed;color:var(--burgundy);
-border-radius:20px;padding:4px 12px;font-size:11px
-}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
-.panel{
-background:white;padding:30px;border-radius:25px;
-border:1px solid var(--line);box-shadow:var(--shadow)
-}
-.checklist{list-style:none;padding:0}
-.checklist li{padding:7px 0}
-.checklist li:before{content:"✓";color:var(--burgundy);font-weight:bold;margin-left:10px}
-.calculator{
-background:var(--navy);color:white;border-radius:28px;padding:30px
-}
-.calculator h2{color:white}
-.calculator p{color:#d2e0e9;font-size:13px}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-label{display:block;font-size:12px;margin-bottom:5px}
-input,select{
-width:100%;padding:12px;border-radius:12px;
-border:1px solid var(--line);background:white;font:inherit
-}
-.calculator button{margin-top:18px;background:var(--sky);color:var(--navy)}
-.result{
-display:none;margin-top:18px;padding:17px;
-background:#ffffff18;border-radius:15px
-}
-.result strong{font-size:22px;color:var(--sky)}
-.faq{max-width:800px;margin:auto}
-details{
-background:white;border:1px solid var(--line);
-border-radius:15px;padding:17px;margin:10px 0
-}
-summary{cursor:pointer;font-weight:700;color:var(--navy)}
-details p{font-size:13px;color:var(--muted)}
-.cta{
-background:linear-gradient(120deg,var(--navy),#244f70);
-color:white;text-align:center;border-radius:30px;padding:45px 20px
-}
-.cta h2{color:white}
-.cta p{color:#dceef6}
-footer{background:#12253d;color:#dce7ed;padding:40px 0}
-footer .logo{color:white}
-.footer-bottom{border-top:1px solid #ffffff25;margin-top:25px;padding-top:15px;font-size:12px}
-.menu{display:none}
-@media(max-width:800px){
-.links{gap:10px;font-size:11px}
-.hero-grid{gap:25px}
-.photo{height:420px}
-.grid{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:600px){
-nav{height:65px}
-.menu{display:block;background:white;border:1px solid var(--line);padding:8px 13px;border-radius:10px}
-.links{
-display:none;position:absolute;top:65px;right:0;left:0;
-background:var(--paper);padding:20px;
-flex-direction:column;border-bottom:1px solid var(--line)
-}
-.links.open{display:flex}
-nav>.btn{display:none}
-.hero{padding:40px 0}
-.hero-grid,.split{grid-template-columns:1fr}
-.hero-copy{order:1}
-.photo-wrap{order:2;margin:auto;width:90%}
-.photo{height:390px}
-.grid{grid-template-columns:1fr}
-section{padding:50px 0}
-.form-grid{grid-template-columns:1fr}
-}
-</style>
+    /* نافذة الكتاب التفاعلي 3D */
+    .book-modal {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,.75);
+      z-index: 1000; align-items: center; justify-content: center; flex-direction: column; padding: 20px;
+    }
+    .book-modal.open { display: flex; }
+    .book-scene { width: 320px; height: 430px; perspective: 1500px; position: relative; }
+    .book-page {
+      width: 100%; height: 100%; position: absolute; inset: 0;
+      background: #fffdf9; border-radius: 14px; padding: 24px;
+      box-shadow: 0 15px 35px rgba(0,0,0,.35), inset -8px 0 15px rgba(0,0,0,.05);
+      transform-origin: right center; transition: transform 0.8s cubic-bezier(0.645, 0.045, 0.355, 1);
+      backface-visibility: hidden; display: flex; flex-direction: column; justify-content: space-between; text-align: center;
+      border-right: 6px solid var(--accent); cursor: pointer;
+    }
+    .book-page.flipped { transform: rotateY(180deg); pointer-events: none; }
+    .book-page img { width: 100%; height: 220px; object-fit: contain; border-radius: 8px; background: #f4f1ed; }
+    .book-controls { margin-top: 20px; display: flex; gap: 12px; align-items: center; color: #fff; }
+    .book-controls button { background: var(--accent); color: #fff; border: none; padding: 10px 18px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+    .close-book { position: absolute; top: 20px; right: 25px; background: #fff; color: #222; border: none; width: 38px; height: 38px; border-radius: 50%; font-size: 20px; cursor: pointer; font-weight: bold; }
+  </style>
 </head>
-
 <body>
-<div class="topline"></div>
+
+<div class="side-cert-btn" onclick="openBook()">📜 الشهادات المعتمدة</div>
 
 <header>
-<div class="container">
-<nav>
-<a class="logo" href="#home">Hind<span>.</span>fitness</a>
-<button class="menu" id="menuBtn">☰</button>
-<div class="links" id="navLinks">
-<a href="#services">الخدمات</a>
-<a href="#store">المتجر</a>
-<a href="#women">صحة المرأة</a>
-<a href="#calculator">حاسبة السعرات</a>
-<a href="#contact">تواصل معنا</a>
-</div>
-<a class="btn" href="#store">تسوقي الآن</a>
-</nav>
-</div>
+  <strong>Hind.fitness</strong>
+  <nav>
+    <a href="#services">الخدمات</a>
+    <a onclick="openBook()">الشهادات</a>
+    <a href="#calculator">حاسبة السعرات</a>
+  </nav>
 </header>
 
-<main>
-<section class="hero" id="home">
-<div class="container hero-grid">
-<div class="photo-wrap">
-<div class="photo">
-<img src="assets/coach-hind.jpg" alt="Coach Hind">
+<div class="hero">
+  <div class="hero-text">
+    <p>تدريب • تغذية • صحة المرأة</p>
+    <h1>قوة جسمك تبدأ من <span>فهم احتياجه</span></h1>
+    <p>برامج علمية لنحت الجسم، بناء القوة، وتحسين القوام بتدرّج يناسب مستواك.</p>
+    <a href="#calculator" class="btn">احسبي احتياجك مجاناً</a>
+  </div>
+  <div class="hero-img">
+    <img src="assets/coach-hind.jpg" alt="Coach Hind" />
+  </div>
 </div>
-</div>
-<div class="hero-copy">
-<span class="eyebrow">تدريب • تغذية • صحة المرأة</span>
-<h1>قوة جسمك تبدأ من <span>فهم احتياجه</span></h1>
-<p>تدريب وتغذية حسب هدفك واحتياج جسمك. نساعدك على نحت الجسم وبناء القوة وتحسين القوام بمنهج علمي وتدرّج يناسبك.</p>
-<div class="actions">
-<a class="btn" href="#store">اكتشفي البرامج</a>
-<a class="btn blue" href="#calculator">احسبي احتياجك</a>
-</div>
-<p class="eyebrow">نحت أنثوي بمنهج علمي.</p>
-</div>
-</div>
-</section>
 
 <section id="services">
-<div class="container">
-<div class="heading">
-<span class="eyebrow">خدماتنا</span>
-<h2>مسارات تناسب أهدافك</h2>
-<p>كل جسم له احتياجه، وكل هدف يحتاج خطة مناسبة.</p>
-<div class="stroke"></div>
-</div>
-<div class="grid">
-<article class="card">
-<div class="card-icon">✧</div>
-<h3>نحت الجسم للنساء</h3>
-<p>برامج مقاومة لتحسين التناسق العضلي وبناء القوة.</p>
-</article>
-<article class="card">
-<div class="card-icon">♡</div>
-<h3>التغذية حسب الهدف</h3>
-<p>خطط مرنة لخسارة الدهون أو بناء العضلات.</p>
-</article>
-<article class="card">
-<div class="card-icon">〰</div>
-<h3>صحة المرأة</h3>
-<p>برامج حركة تدريجية لعضلات الجذع وقاع الحوض.</p>
-</article>
-<article class="card">
-<div class="card-icon">⌁</div>
-<h3>تحسين القوام</h3>
-<p>تمارين الوعي الحركي والتوازن والتحكم بالوضعية.</p>
-</article>
-<article class="card">
-<div class="card-icon">↗</div>
-<h3>بناء العضلات</h3>
-<p>تدريب مقاومة للمبتدئات والمتقدمات.</p>
-</article>
-<article class="card">
-<div class="card-icon">＋</div>
-<h3>الأكاديمية والورشات</h3>
-<p>محتوى تعليمي في اللياقة والتغذية والحركة.</p>
-</article>
-</div>
-</div>
+  <h2>مسارات التدريب</h2>
+  <div class="grid">
+    <div class="card"><h3>نحت الجسم للنساء</h3><p>تمارين مقاومة لتناسق العضلات وبناء القوة.</p></div>
+    <div class="card"><h3>التغذية حسب الهدف</h3><p>خطط مرنة لخسارة الدهون أو بناء العضلات.</p></div>
+    <div class="card"><h3>صحة المرأة</h3><p>تأهيل الجذع وما بعد الولادة وتمارين قاع الحوض.</p></div>
+  </div>
 </section>
 
-<section class="soft" id="store">
-<div class="container">
-<div class="heading">
-<span class="eyebrow">Hind Digital Store</span>
-<h2>متجر البرامج الرقمية</h2>
-<p>اختاري البرنامج المناسب لهدفك وابدئي رحلتك.</p>
-<div class="stroke"></div>
-</div>
-
-<div class="grid">
-<article class="card product-card">
-<div class="product-art">✧</div>
-<div class="product-info">
-<span class="tag">برنامج تدريبي</span>
-<h3>برنامج نحت الجسم</h3>
-<p>برنامج مقاومة وتدريب لبناء القوة وتحسين تناسق الجسم.</p>
-<div class="price">يحدد لاحقاً</div>
-<button class="btn" onclick="contactProduct('برنامج نحت الجسم')">استفسري عن البرنامج</button>
-</div>
-</article>
-
-<article class="card product-card">
-<div class="product-art">♡</div>
-<div class="product-info">
-<span class="tag">صحة المرأة</span>
-<h3>برنامج عضلات البطن</h3>
-<p>برنامج تدريجي للتوعية والتدريب على التحكم بعضلات الجذع.</p>
-<div class="price">يحدد لاحقاً</div>
-<button class="btn" onclick="contactProduct('برنامج عضلات البطن')">استفسري عن البرنامج</button>
-</div>
-</article>
-
-<article class="card product-card">
-<div class="product-art">⌁</div>
-<div class="product-info">
-<span class="tag">دليل تغذية</span>
-<h3>دليل التغذية والسعرات</h3>
-<p>دليل لفهم احتياجاتك الغذائية وتنظيم وجباتك حسب الهدف.</p>
-<div class="price">يحدد لاحقاً</div>
-<button class="btn" onclick="contactProduct('دليل التغذية والسعرات')">استفسري عن الدليل</button>
-</div>
-</article>
-</div>
-<p style="text-align:center;color:var(--muted);font-size:12px;margin-top:25px">
-الأسعار والشراء الإلكتروني والتسليم الرقمي سيتم تفعيلها بعد تجهيز المنتجات وربط الدفع.
-</p>
-</div>
+<section id="calculator">
+  <h2>حاسبة السعرات التقديرية</h2>
+  <div class="calc">
+    <label>الوزن (كغ)</label><input type="number" id="w" placeholder="65" />
+    <label>الطول (سم)</label><input type="number" id="h" placeholder="165" />
+    <label>العمر (سنة)</label><input type="number" id="a" placeholder="28" />
+    <label>النشاط</label>
+    <select id="act">
+      <option value="1.2">قليل الحركة</option>
+      <option value="1.375">نشاط خفيف</option>
+      <option value="1.55">نشاط متوسط</option>
+    </select>
+    <button class="btn" onclick="calcCal()">احسبي الآن</button>
+    <p id="res" style="margin-top:15px;font-weight:bold;"></p>
+  </div>
 </section>
 
-<section id="women">
-<div class="container split">
-<div>
-<span class="eyebrow">اهتمام خاص بصحة المرأة</span>
-<h2>مش كل جسم بحاجة لنفس الخطة</h2>
-<p>نبدأ بفهم الهدف ومستوى النشاط والخبرة والظروف الصحية، ثم نختار خطة مناسبة وقابلة للتطوير.</p>
-<ul class="checklist">
-<li>العودة التدريجية للنشاط بعد الولادة.</li>
-<li>تقوية عضلات الجذع والتحكم بالتنفس.</li>
-<li>التوعية بتمارين قاع الحوض.</li>
-<li>تحسين القوام والتوازن الحركي.</li>
-</ul>
+<div class="book-modal" id="bookModal">
+  <button class="close-book" onclick="closeBook()">✕</button>
+  <div class="book-scene" id="bookScene">
+    <div class="book-page" style="z-index: 6; background: #2c2420; color: #fff;" onclick="nextPage()">
+      <div style="margin: auto;">
+        <p style="color: #e0a38e; margin-bottom: 10px;">ملف الاعتمادات</p>
+        <h2 style="color: #fff; margin-bottom: 15px;">الشهادات المعتمدة</h2>
+        <p style="font-size: 14px; opacity: 0.8;">اضغطي على الصفحة لتقليب الكتاب ⬅</p>
+      </div>
+    </div>
+    <div class="book-page" style="z-index: 5;" onclick="nextPage()">
+      <h3>الشهادة المعتمدة (1)</h3>
+      <img src="assets/cer-1.jpg" alt="شهادة 1" />
+      <a href="assets/cer-1.jpg" target="_blank" class="btn" onclick="event.stopPropagation()">تكبير الشهادة ↗</a>
+    </div>
+    <div class="book-page" style="z-index: 4;" onclick="nextPage()">
+      <h3>الشهادة المعتمدة (2)</h3>
+      <img src="assets/cer-2.jpg" alt="شهادة 2" />
+      <a href="assets/cer-2.jpg" target="_blank" class="btn" onclick="event.stopPropagation()">تكبير الشهادة ↗</a>
+    </div>
+    <div class="book-page" style="z-index: 3;" onclick="nextPage()">
+      <div style="margin: auto;">
+        <span style="font-size: 48px;">📄</span>
+        <h3 style="margin: 15px 0;">الشهادة المعتمدة (3)</h3>
+        <p style="font-size: 14px; color: #666;">وثيقة اعتماد رسمية (PDF)</p>
+        <a href="assets/cer-3.pdf" target="_blank" class="btn" onclick="event.stopPropagation()">فتح ملف PDF ↗</a>
+      </div>
+    </div>
+    <div class="book-page" style="z-index: 2;" onclick="nextPage()">
+      <div style="margin: auto;">
+        <span style="font-size: 48px;">📄</span>
+        <h3 style="margin: 15px 0;">الشهادة المعتمدة (4)</h3>
+        <p style="font-size: 14px; color: #666;">وثيقة اعتماد رسمية (PDF)</p>
+        <a href="assets/cer-4.pdf" target="_blank" class="btn" onclick="event.stopPropagation()">فتح ملف PDF ↗</a>
+      </div>
+    </div>
+    <div class="book-page" style="z-index: 1;">
+      <div style="margin: auto;">
+        <span style="font-size: 48px;">🎓</span>
+        <h3 style="margin: 15px 0;">الشهادة المعتمدة (5)</h3>
+        <p style="font-size: 14px; color: #666;">وثيقة اعتماد رسمية (PDF)</p>
+        <a href="assets/cer-5.pdf" target="_blank" class="btn">فتح ملف PDF ↗</a>
+      </div>
+    </div>
+  </div>
+  <div class="book-controls">
+    <button onclick="prevPage()">السابقة ➔</button>
+    <span id="pageIndicator">الغلاف</span>
+    <button onclick="nextPage()">⬅ التالية</button>
+  </div>
 </div>
-<div class="panel">
-<h2>منهج علمي وتدرّج واقعي</h2>
-<ul class="checklist">
-<li>تحديد هدف واضح.</li>
-<li>اختيار مستوى تدريب مناسب.</li>
-<li>تغذية مرنة تراعي الاحتياج.</li>
-<li>متابعة التقدم وتعديل الخطة.</li>
-</ul>
-</div>
-</div>
-</section>
 
-<section class="soft" id="calculator">
-<div class="container split">
-<div>
-<span class="eyebrow">أداة مجانية</span>
-<h2>احسبي احتياجك التقريبي من السعرات</h2>
-<p>أدخلي بياناتك للحصول على تقدير لمعدل الأيض الأساسي واحتياج المحافظة على الوزن.</p>
-<p style="font-size:12px;color:var(--muted)">الحاسبة للبالغين فقط، ولا تناسب الحمل أو الرضاعة أو الحالات الطبية التي تتطلب إشرافاً متخصصاً.</p>
-</div>
-<div class="calculator">
-<h2>حاسبة السعرات</h2>
-<p>معادلة Mifflin–St Jeor التقديرية.</p>
-<form id="calorieForm">
-<div class="form-grid">
-<div>
-<label for="sex">الجنس</label>
-<select id="sex"><option value="female">أنثى</option><option value="male">ذكر</option></select>
-</div>
-<div>
-<label for="age">العمر</label>
-<input id="age" type="number" min="18" max="90" required placeholder="30">
-</div>
-<div>
-<label for="weight">الوزن بالكيلو</label>
-<input id="weight" type="number" min="30" max="300" step=".1" required placeholder="65">
-</div>
-<div>
-<label for="height">الطول بالسم</label>
-<input id="height" type="number" min="120" max="230" required placeholder="165">
-</div>
-<div style="grid-column:1/-1">
-<label for="activity">مستوى النشاط</label>
-<select id="activity">
-<option value="1.2">قليل الحركة</option>
-<option value="1.375">نشاط خفيف</option>
-<option value="1.55">نشاط متوسط</option>
-<option value="1.725">نشاط مرتفع</option>
-<option value="1.9">نشاط مرتفع جداً</option>
-</select>
-</div>
-</div>
-<button class="btn" type="submit">احسبي الآن</button>
-</form>
-<div class="result" id="result" aria-live="polite"></div>
-</div>
-</div>
-</section>
-
-<section id="faq">
-<div class="container">
-<div class="heading">
-<span class="eyebrow">أسئلة شائعة</span>
-<h2>قبل ما تبدئي</h2>
-<div class="stroke"></div>
-</div>
-<div class="faq">
-<details>
-<summary>هل البرامج متاحة أونلاين؟</summary>
-<p>نعم، يمكن تقديم البرامج والمتابعة عن بعد حسب نوع الخدمة.</p>
-</details>
-<details>
-<summary>هل أحتاج خبرة سابقة؟</summary>
-<p>لا، يمكن تصميم مستوى للمبتدئات مع التدرّج المناسب.</p>
-</details>
-<details>
-<summary>هل توجد خطة واحدة تناسب الجميع؟</summary>
-<p>لا، تختلف الخطة بحسب الهدف والقياسات والنشاط والتفضيلات.</p>
-</details>
-<details>
-<summary>هل تمارين انفصال عضلات البطن مناسبة للجميع؟</summary>
-<p>اختيار التمارين يعتمد على التقييم والأعراض، وقد تحتاج بعض الحالات لمختص مؤهل.</p>
-</details>
-</div>
-</div>
-</section>
-
-<section id="contact">
-<div class="container">
-<div class="cta">
-<span class="eyebrow" style="color:var(--sky)">خطوتك الأولى</span>
-<h2>جاهزة تبدئي بطريقة تناسبك؟</h2>
-<p>تواصلي للاستفسار عن برامج التدريب والتغذية.</p>
-<a class="btn" href="#store">اكتشفي البرامج</a>
-</div>
-</div>
-</section>
-</main>
-
-<footer>
-<div class="container">
-<a class="logo" href="#home">Hind<span>.</span>fitness</a>
-<p>نحت أنثوي بمنهج علمي.</p>
-<div class="footer-bottom">© <span id="year"></span> Hind.fitness. جميع الحقوق محفوظة.</div>
-</div>
-</footer>
+<footer>© Hind.fitness — جميع الحقوق محفوظة</footer>
 
 <script>
-const menuBtn=document.getElementById('menuBtn');
-const navLinks=document.getElementById('navLinks');
-
-menuBtn.addEventListener('click',()=>{
-navLinks.classList.toggle('open');
-});
-
-navLinks.querySelectorAll('a').forEach(a=>{
-a.addEventListener('click',()=>navLinks.classList.remove('open'));
-});
-
-document.getElementById('year').textContent=new Date().getFullYear();
-
-function contactProduct(name){
-const subject=encodeURIComponent('استفسار عن '+name);
-window.location.href='mailto:hello@hind.fitness?subject='+subject;
-}
-
-document.getElementById('calorieForm').addEventListener('submit',function(e){
-e.preventDefault();
-
-const age=Number(document.getElementById('age').value);
-const weight=Number(document.getElementById('weight').value);
-const height=Number(document.getElementById('height').value);
-const activity=Number(document.getElementById('activity').value);
-const sex=document.getElementById('sex').value;
-
-if(!this.reportValidity())return;
-
-const bmr=10*weight+6.25*height-5*age+(sex==='female'?-161:5);
-const maintenance=Math.round(bmr*activity);
-
-const result=document.getElementById('result');
-result.style.display='block';
-result.innerHTML=`
-<div>معدل الأيض الأساسي التقديري</div>
-<strong>${Math.round(bmr).toLocaleString('en-US')} سعرة</strong>
-<div style="margin-top:12px">احتياج المحافظة على الوزن</div>
-<strong>${maintenance.toLocaleString('en-US')} سعرة يومياً</strong>
-<div style="font-size:11px;margin-top:10px;color:#dceef6">
-النتيجة تقديرية وليست وصفة غذائية أو هدفاً إلزامياً.
-</div>`;
-});
+  let currentPage = 0;
+  const pages = document.querySelectorAll('.book-page');
+  function openBook() { document.getElementById('bookModal').classList.add('open'); }
+  function closeBook() { document.getElementById('bookModal').classList.remove('open'); }
+  function updateIndicator() {
+    document.getElementById('pageIndicator').innerText = currentPage === 0 ? "الغلاف" : `صفحة ${currentPage} من ${pages.length - 1}`;
+  }
+  function nextPage() {
+    if (currentPage < pages.length - 1) {
+      pages[currentPage].classList.add('flipped');
+      currentPage++;
+      updateIndicator();
+    }
+  }
+  function prevPage() {
+    if (currentPage > 0) {
+      currentPage--;
+      pages[currentPage].classList.remove('flipped');
+      updateIndicator();
+    }
+  }
+  function calcCal() {
+    const w = +document.getElementById('w').value, h = +document.getElementById('h').value, a = +document.getElementById('a').value, act = +document.getElementById('act').value;
+    if (!w || !h || !a) return;
+    const cal = Math.round(((10 * w) + (6.25 * h) - (5 * a) - 161) * act);
+    document.getElementById('res').innerText = "احتياجك اليومي التقريبي: " + cal + " سعرة حرارية";
+  }
 </script>
 </body>
 </html>
+
